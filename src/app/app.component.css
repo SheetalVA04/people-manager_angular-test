@@ -1,0 +1,31 @@
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.app-header {
+  background: #1976d2;
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.app-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+.app-header nav a {
+  color: rgba(255,255,255,0.9);
+  margin-left: 1rem;
+}
+.app-header nav a:hover,
+.app-header nav a.active {
+  color: white;
+  text-decoration: none;
+}
+.app-content {
+  flex: 1;
+  padding: 2rem;
+}

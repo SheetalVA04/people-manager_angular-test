@@ -1,0 +1,33 @@
+<div class="people-edit">
+  <h2>Edit Person</h2>
+
+  <div *ngIf="loading" class="loading">Loading...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <form *ngIf="!loading && person" (ngSubmit)="onSubmit()" class="edit-form">
+    <div class="form-group">
+      <label for="name">Name</label>
+      <input id="name" type="text" [(ngModel)]="person.name" name="name" required>
+    </div>
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input id="email" type="email" [(ngModel)]="person.email" name="email" required>
+    </div>
+    <div class="form-group">
+      <label for="phone">Phone</label>
+      <input id="phone" type="text" [(ngModel)]="person.phone" name="phone">
+    </div>
+    <div class="form-group">
+      <label for="website">Website</label>
+      <input id="website" type="text" [(ngModel)]="person.website" name="website">
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="saving">
+        {{ saving ? 'Saving...' : 'Save' }}
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="onCancel()" [disabled]="saving">
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>
